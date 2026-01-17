@@ -1,0 +1,4 @@
+(executable
+ (public_name shell)
+ (name main)
+ (libraries shell unix))
