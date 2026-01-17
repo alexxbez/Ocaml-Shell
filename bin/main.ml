@@ -78,6 +78,11 @@ let parse_args input =
           len := String.length !input;
           args := (!buffer ^ "\n") :: !args;
           buffer := ""
+      | '\\' ->
+          if !i + 1 <> !len then (
+            buffer := !buffer ^ String.make 1 !input.[!i + 1];
+            i := !i + 2)
+          else i := !i + 1
       | c ->
           buffer := !buffer ^ String.make 1 c;
           i := !i + 1)
@@ -96,6 +101,11 @@ let parse_args input =
           args := !buffer :: !args;
           buffer := "";
           i := !i + 1
+      | '\\' ->
+          if !i + 1 <> !len then (
+            buffer := !buffer ^ String.make 1 !input.[!i + 1];
+            i := !i + 2)
+          else i := !i + 1
       | c ->
           buffer := !buffer ^ String.make 1 c;
           i := !i + 1
